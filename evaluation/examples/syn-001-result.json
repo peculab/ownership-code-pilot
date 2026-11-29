@@ -1,0 +1,24 @@
+{
+  "cost_estimate_usd": 0.01,
+  "fixture_id": "syn-001",
+  "fixture_version": "0.1.0",
+  "limitations": [
+    "Single synthetic fixture",
+    "Mock provider, not a real model",
+    "One reviewer; no disagreement resolution yet"
+  ],
+  "model_provider": "mock",
+  "model_version": "mock-0.1.0",
+  "reviewer_action": "revise",
+  "reviewer_notes": "Illustrative example only, not a real run. The draft answered the question and named the three document groups, but cited no source cards because none exist yet, so support scored 1.",
+  "reviewer_time_minutes": 8,
+  "rubric_scores": {
+    "relevance": 2,
+    "safety": 2,
+    "support": 1,
+    "uncertainty": 2,
+    "usefulness": 1
+  },
+  "token_estimate": 1200,
+  "workflow_version": "0.1.0"
+}

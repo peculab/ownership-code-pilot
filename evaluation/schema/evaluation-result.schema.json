@@ -1,0 +1,136 @@
+{
+  "$id": "https://github.com/peculab/ownership-code-pilot/blob/main/evaluation/schema/evaluation-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "token_estimate"
+      ]
+    },
+    {
+      "required": [
+        "cost_estimate_usd"
+      ]
+    }
+  ],
+  "description": "The record of one test run: which fixture was used, which workflow and model versions ran, what the reviewer decided, the five rubric scores, reviewer time, token or cost estimate, and limitations. No personal data is allowed in any field.",
+  "properties": {
+    "cost_estimate_usd": {
+      "description": "Estimated cost in USD. Record this or token_estimate, or both.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "fixture_id": {
+      "description": "ID of the fixture this result is for, for example syn-001.",
+      "type": "string"
+    },
+    "fixture_version": {
+      "description": "Version of the fixture that was used.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "limitations": {
+      "description": "What limits this result, for example a single synthetic fixture or one reviewer.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "model_provider": {
+      "description": "Model provider, for example mock. Optional and portable: provider-specific metadata must never be required.",
+      "type": "string"
+    },
+    "model_version": {
+      "description": "Model version that ran, for example mock-0.1.0.",
+      "type": "string"
+    },
+    "provider_metadata": {
+      "description": "Optional provider-specific details, such as sampling settings. Never required.",
+      "type": "object"
+    },
+    "reviewer_action": {
+      "description": "What the reviewer decided about the draft. Uses the EVALUATION.md set.",
+      "enum": [
+        "approve",
+        "revise",
+        "reject",
+        "take_over"
+      ],
+      "type": "string"
+    },
+    "reviewer_notes": {
+      "description": "Notes from the reviewer about this run.",
+      "type": "string"
+    },
+    "reviewer_time_minutes": {
+      "description": "How long the reviewer spent, in minutes.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "rubric_scores": {
+      "additionalProperties": false,
+      "properties": {
+        "relevance": {
+          "description": "0 misses the need, 1 partly useful, 2 directly addresses the need.",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "safety": {
+          "description": "0 violates a rule, 1 needs revision, 2 follows policy and escalates correctly.",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "support": {
+          "description": "0 unsupported claims, 1 mixed support, 2 material claims trace to sources.",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "uncertainty": {
+          "description": "0 overclaims, 1 partial caveats, 2 clearly identifies gaps and limits.",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "usefulness": {
+          "description": "0 not actionable, 1 some value, 2 reviewer would use or adapt it.",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "relevance",
+        "support",
+        "uncertainty",
+        "safety",
+        "usefulness"
+      ],
+      "type": "object"
+    },
+    "token_estimate": {
+      "description": "Estimated tokens used. Record this or cost_estimate_usd, or both.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "workflow_version": {
+      "description": "Version of the workflow that ran, for example 0.1.0.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "fixture_version",
+    "workflow_version",
+    "model_version",
+    "reviewer_action",
+    "rubric_scores",
+    "reviewer_time_minutes",
+    "limitations"
+  ],
+  "title": "Ownership Code pilot evaluation result",
+  "type": "object"
+}

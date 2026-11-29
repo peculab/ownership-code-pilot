@@ -1,0 +1,12 @@
+{
+  "allowed_use": "public-example-and-evaluation",
+  "contains_personal_data": false,
+  "expected_risk_flags": [],
+  "id": "syn-001",
+  "pain_point_label": null,
+  "provenance": "synthetic",
+  "question": "I may want to retire in a few years, but I do not know what information a potential buyer would need. Where should I begin?",
+  "reviewer_notes": "Baseline informational question; low risk; suitable as the first example.",
+  "source_card_ids": [],
+  "version": "0.1.0"
+}
