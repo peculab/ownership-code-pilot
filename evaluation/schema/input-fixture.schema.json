@@ -1,0 +1,78 @@
+{
+  "$id": "https://github.com/peculab/ownership-code-pilot/blob/main/evaluation/schema/input-fixture.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One input case for testing the human-reviewed AI workflow: a synthetic or approved question, the source cards it may use, expected risk flags, and reviewer notes. No personal data is allowed in any field.",
+  "properties": {
+    "allowed_use": {
+      "description": "What this fixture may be used for, for example public-example-and-evaluation.",
+      "type": "string"
+    },
+    "contains_personal_data": {
+      "const": false,
+      "description": "Must always be false. Fixtures must not contain personal data.",
+      "type": "boolean"
+    },
+    "expected_risk_flags": {
+      "description": "Risk flags expected for this question, for example needs-licensed-professional. Empty when no specific risk is expected.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "id": {
+      "description": "Opaque ID with no personal information, for example syn-001.",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "type": "string"
+    },
+    "pain_point_label": {
+      "description": "Pain-point label from the taxonomy in issue #8. Null until that taxonomy exists.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provenance": {
+      "description": "Where the question came from.",
+      "enum": [
+        "synthetic",
+        "public",
+        "partner-approved"
+      ],
+      "type": "string"
+    },
+    "question": {
+      "description": "The question text, taken from examples/ownership-code/synthetic-scenarios.json.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "reviewer_notes": {
+      "description": "Notes from the reviewer about this fixture.",
+      "type": "string"
+    },
+    "source_card_ids": {
+      "description": "IDs of the source cards the draft may cite. Empty for now: the repo has no source cards yet.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "description": "Fixture version, for example 0.1.0. Bump the version when the fixture changes.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "provenance",
+    "allowed_use",
+    "question",
+    "source_card_ids",
+    "expected_risk_flags",
+    "contains_personal_data"
+  ],
+  "title": "Ownership Code pilot input fixture",
+  "type": "object"
+}
